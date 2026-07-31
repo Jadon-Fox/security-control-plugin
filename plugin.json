@@ -1,0 +1,8 @@
+{
+  "name": "orch-control",
+  "version": "0.1.0",
+  "description": "ONE_PRODUCT LoRA honesty gates + security-profile agents + GitHub MCP control for Grok Build",
+  "author": "Jadon Fox",
+  "license": "MIT",
+  "keywords": ["orch", "lora", "one-product", "security-profile", "github", "mcp", "noble"]
+}
