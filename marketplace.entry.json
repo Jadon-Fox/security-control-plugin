@@ -1,21 +1,21 @@
 {
-  "name": "orch-control",
-  "description": "ONE_PRODUCT LoRA honesty gates + security-profile agents + GitHub MCP for Grok Build / training_orchestrator workflows.",
-  "category": "development",
+  "name": "security-control",
+  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents), ONE_PRODUCT LoRA honesty gates, and GitHub MCP for Grok Build.",
+  "category": "security",
   "source": {
     "source": "url",
     "url": "https://github.com/Jadon-Fox/orch-control-plugin.git",
-    "sha": "b2072568044f71d37c27bbf5a8f7241853ae112d"
+    "sha": "0000000000000000000000000000000000000000"
   },
   "homepage": "https://github.com/Jadon-Fox/orch-control-plugin",
   "keywords": [
-    "orch",
-    "lora",
-    "one-product",
+    "security",
     "security-profile",
+    "noble",
+    "one-product",
     "github",
     "mcp",
-    "noble"
+    "orch"
   ],
   "author": "Jadon Fox"
 }

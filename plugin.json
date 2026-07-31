@@ -1,7 +1,7 @@
 {
-  "name": "orch-control",
+  "name": "security-control",
   "version": "0.1.0",
-  "description": "ONE_PRODUCT LoRA honesty gates + security-profile agents + GitHub MCP control for Grok Build",
+  "description": "Authorized security profile (Ubuntu 24.04 Noble \u00b7 10 agents) + ONE_PRODUCT honesty gates + GitHub MCP control for Grok Build",
   "author": {
     "name": "Jadon Fox",
     "url": "https://github.com/Jadon-Fox"
@@ -9,12 +9,14 @@
   "homepage": "https://github.com/Jadon-Fox/orch-control-plugin",
   "license": "MIT",
   "keywords": [
-    "orch",
-    "lora",
-    "one-product",
+    "security",
     "security-profile",
+    "noble",
+    "ufw",
+    "nmap",
+    "one-product",
     "github",
     "mcp",
-    "noble"
+    "orch"
   ]
 }

@@ -1,13 +1,13 @@
-# orch-control
+# security-control
 
-Grok Build plugin: **security-profile** skill, **ONE_PRODUCT** LoRA lock skill, **GitHub** MCP control.
+Grok Build **security** plugin: **security-profile** (Noble · 10 agents), plus ONE_PRODUCT honesty lock and GitHub MCP control.
 
 ## Install (local path)
 
 ```toml
 # ~/.grok/config.toml
 [plugins]
-paths = ["/absolute/path/to/orch-control-plugin"]
+paths = ["/absolute/path/to/orch-control-plugin"]  # git clone; plugin name is security-control
 ```
 
 ```bash
@@ -19,7 +19,7 @@ grok mcp doctor github
 ## Install (marketplace, after catalog merge)
 
 ```bash
-grok plugin install orch-control --trust
+grok plugin install security-control --trust
 ```
 
 ## Credentials
