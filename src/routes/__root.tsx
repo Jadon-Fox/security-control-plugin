@@ -8,12 +8,12 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Security Profile · Ubuntu 24.04 Noble",
+        title: "Sovereign Control · Security · ONE_PRODUCT · Plugin",
       },
       {
         name: "description",
         content:
-          "Hyper-advanced security profile for Ubuntu 24.04 Noble — ten parallel agents, nmap-style recon, catch the tail.",
+          "Advanced control surface: ten-agent security profile, ONE_PRODUCT LoRA honesty gates, Grok Build plugin packager, GitHub review control.",
       },
     ],
     links: [
