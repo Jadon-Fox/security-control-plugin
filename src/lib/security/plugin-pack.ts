@@ -15,7 +15,7 @@ export function buildOrchControlPluginPack(opts?: {
 }): PluginPack {
   const name = "orch-control";
   const repoUrl = opts?.repoUrl ?? "https://github.com/Jadon-Fox/orch-control-plugin.git";
-  const sha = opts?.sha ?? "0000000000000000000000000000000000000000";
+  const sha = opts?.sha ?? "2879eb11c6dcd75ec19345c4bbe958909a594ce2";
   const author = opts?.author ?? "Jadon Fox";
 
   const skillSecurity = `---

@@ -6,7 +6,7 @@ import { Check, Copy, Download, Package } from "lucide-react";
 
 export function PluginPackPanel() {
   const [repoUrl, setRepoUrl] = useState("https://github.com/Jadon-Fox/orch-control-plugin.git");
-  const [sha, setSha] = useState("0000000000000000000000000000000000000000");
+  const [sha, setSha] = useState("2879eb11c6dcd75ec19345c4bbe958909a594ce2");
   const [copied, setCopied] = useState<string | null>(null);
 
   const pack = useMemo(
