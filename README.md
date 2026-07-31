@@ -1,19 +1,32 @@
 # security-control
 
-Grok Build **security** plugin: **security-profile** (Noble · 10 agents), plus ONE_PRODUCT honesty lock and GitHub MCP control.
+Grok Build **security** plugin for authorized host/app self-recon.
+
+## Skills
+
+| Skill | Role |
+| --- | --- |
+| **security-profile** | Ubuntu 24.04 Noble pack + 10 parallel avenues (SURF…TAIL). Owned/loopback only. |
+| **github-control** | Least-privilege GitHub MCP templates for security review PRs. |
+
+## Not in this plugin
+
+- Training orchestrator / ONE_PRODUCT / LoRA locks — **out of scope** (lives in `training_orchestrator` if at all)
+- Offensive scanning of third-party hosts
 
 ## Install (local path)
 
 ```toml
 # ~/.grok/config.toml
 [plugins]
-paths = ["/absolute/path/to/orch-control-plugin"]  # git clone; plugin name is security-control
+paths = ["/absolute/path/to/security-control-plugin"]
 ```
 
 ```bash
-export GITHUB_PERSONAL_ACCESS_TOKEN=ghp_…   # least privilege
+export GITHUB_PERSONAL_ACCESS_TOKEN=ghp_…   # least privilege: contents + PRs
+grok plugin install /absolute/path/to/security-control-plugin --trust
 grok inspect
-grok mcp doctor github
+grok mcp doctor
 ```
 
 ## Install (marketplace, after catalog merge)
@@ -26,31 +39,18 @@ grok plugin install security-control --trust
 
 | Env | Purpose | Scope |
 | --- | --- | --- |
-| `GITHUB_PERSONAL_ACCESS_TOKEN` | GitHub MCP tools | repo contents + pull requests on target repos only |
+| `GITHUB_PERSONAL_ACCESS_TOKEN` | GitHub MCP | repo contents + pull requests on target repos only |
 
-## Network endpoints
+## Network
 
-- `api.github.com` (GitHub REST via MCP)
-- `registry.npmjs.org` (npx package resolve for `@modelcontextprotocol/server-github`)
+- `api.github.com`
+- `registry.npmjs.org` (npx for `@modelcontextprotocol/server-github`)
 
-No other outbound endpoints are required by this plugin.
+No curl|bash, no secret exfil, no reading `~/.ssh` / `.env`.
 
-## What this is / is not
+## Related app
 
-| Is | Is not |
-| --- | --- |
-| Skills + MCP wiring for Grok Build | The full Security Command Center React app |
-| Defensive / authorized security profile guidance | Offensive scanning of third-party hosts |
-| ONE_PRODUCT honesty policy for orch | CUDA training binaries |
-
-SCC app lives at: https://github.com/Jadon-Fox/tundra-giant-crystal-storm  
-Orch product lock lives at: https://github.com/Jadon-Fox/training_orchestrator  
-
-## Security review notes
-
-- No `curl | bash`, no binary downloads, no reading `~/.ssh` / `.env`
-- Skills enforce authorization boundaries (owned/loopback targets only)
-- MCP limited to GitHub API via official server package
+Security Command Center UI: https://github.com/Jadon-Fox/tundra-giant-crystal-storm
 
 ## License
 
