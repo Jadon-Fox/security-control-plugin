@@ -2,7 +2,20 @@
   "name": "orch-control",
   "description": "ONE_PRODUCT LoRA honesty gates + security-profile agents + GitHub MCP for Grok Build / training_orchestrator workflows.",
   "category": "development",
+  "source": {
+    "source": "url",
+    "url": "https://github.com/Jadon-Fox/orch-control-plugin.git",
+    "sha": "0000000000000000000000000000000000000000"
+  },
   "homepage": "https://github.com/Jadon-Fox/orch-control-plugin",
-  "keywords": ["orch", "lora", "one-product", "security-profile", "github", "mcp"],
+  "keywords": [
+    "orch",
+    "lora",
+    "one-product",
+    "security-profile",
+    "github",
+    "mcp",
+    "noble"
+  ],
   "author": "Jadon Fox"
 }
