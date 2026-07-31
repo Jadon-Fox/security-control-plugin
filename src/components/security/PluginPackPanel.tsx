@@ -1,16 +1,16 @@
 import { useMemo, useState } from "react";
-import { buildOrchControlPluginPack, packAsTextArchive } from "@/lib/security/plugin-pack";
+import { buildSecurityControlPluginPack, packAsTextArchive } from "@/lib/security/plugin-pack";
 import { Button } from "@/components/ui/button";
 import { copyText, downloadText } from "@/lib/security/export";
 import { Check, Copy, Download, Package } from "lucide-react";
 
 export function PluginPackPanel() {
   const [repoUrl, setRepoUrl] = useState("https://github.com/Jadon-Fox/security-control-plugin.git");
-  const [sha, setSha] = useState("190a9ec4674c9f43a3dcdb752e3bd0194fad304f");
+  const [sha, setSha] = useState("f45935761ba4535825f6e6aeb11f965ff51ab02b");
   const [copied, setCopied] = useState<string | null>(null);
 
   const pack = useMemo(
-    () => buildOrchControlPluginPack({ repoUrl, sha }),
+    () => buildSecurityControlPluginPack({ repoUrl, sha }),
     [repoUrl, sha],
   );
 
@@ -34,7 +34,7 @@ export function PluginPackPanel() {
             Ship security-control as a Grok Build security plugin
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
-            Bundles skills (security-profile, one-product-lock, github-control),{" "}
+            Bundles skills (security-profile, github-control) — security only, no orch/LoRA,{" "}
             <span className="font-mono text-[var(--color-fg)]">.mcp.json</span> for GitHub MCP, and a
             marketplace.json entry with SHA pin. Open a PR to{" "}
             <span className="font-mono text-[var(--color-fg)]">xai-org/plugin-marketplace</span>.
