@@ -1,6 +1,6 @@
 {
   "name": "security-control",
-  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents) for Grok Build. Security audit only; GitHub MCP is not bundled.",
+  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents) for Grok Build. Security audit only; no bundled MCP.",
   "category": "security",
   "source": {
     "source": "url",
@@ -13,8 +13,7 @@
     "security-profile",
     "noble",
     "ufw",
-    "nmap",
-    "mcp"
+    "nmap"
   ],
   "author": "Jadon Fox"
 }

@@ -1,7 +1,7 @@
 {
   "name": "security-control",
-  "version": "0.2.1",
-  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents) for Grok Build. Self-recon only — no third-party offensive scanning. GitHub MCP is separate (host config), not bundled.",
+  "version": "0.2.2",
+  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents) for Grok Build. Self-recon only. No bundled MCP servers; use host/grok.com MCPs separately.",
   "author": {
     "name": "Jadon Fox",
     "url": "https://github.com/Jadon-Fox"

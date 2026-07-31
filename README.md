@@ -7,7 +7,6 @@ Grok Build **security** plugin for authorized host/app self-recon.
 | Skill | Role |
 | --- | --- |
 | **security-profile** | Ubuntu 24.04 Noble pack + 10 parallel avenues (SURF…TAIL). Owned/loopback only. |
-| **github-control** | Least-privilege GitHub MCP templates for security review PRs. |
 
 ## Not in this plugin
 
@@ -39,7 +38,6 @@ grok plugin install security-control --trust
 
 | Env | Purpose | Scope |
 | --- | --- | --- |
-| `GITHUB_PERSONAL_ACCESS_TOKEN` | GitHub MCP | repo contents + pull requests on target repos only |
 
 ## Network
 
