@@ -13,9 +13,9 @@ export function buildOrchControlPluginPack(opts?: {
   sha?: string;
   author?: string;
 }): PluginPack {
-  const name = "orch-control";
+  const name = "security-control";
   const repoUrl = opts?.repoUrl ?? "https://github.com/Jadon-Fox/orch-control-plugin.git";
-  const sha = opts?.sha ?? "2879eb11c6dcd75ec19345c4bbe958909a594ce2";
+  const sha = opts?.sha ?? "190a9ec4674c9f43a3dcdb752e3bd0194fad304f";
   const author = opts?.author ?? "Jadon Fox";
 
   const skillSecurity = `---
@@ -83,7 +83,7 @@ Use official GitHub MCP for PRs/files. Domain tools: honesty gate status, tip SH
       name,
       version: "0.1.0",
       description:
-        "ONE_PRODUCT LoRA honesty gates + security-profile agents + GitHub control for Grok Build",
+        "Authorized security profile (Noble · 10 agents) + ONE_PRODUCT honesty gates + GitHub MCP for Grok Build",
       author,
       license: "MIT",
     },
@@ -91,7 +91,7 @@ Use official GitHub MCP for PRs/files. Domain tools: honesty gate status, tip SH
     2,
   );
 
-  const readme = `# orch-control
+  const readme = `# security-control
 
 Grok Build plugin: security profile skill, ONE_PRODUCT lock skill, GitHub MCP wiring.
 
@@ -120,7 +120,7 @@ Remote pin after public release:
 
 \`\`\`json
 {
-  "name": "orch-control",
+  "name": "security-control",
   "source": {
     "source": "url",
     "url": "${repoUrl}",
@@ -133,7 +133,7 @@ Remote pin after public release:
   const marketplaceEntry = {
     name,
     description:
-      "ONE_PRODUCT LoRA lock gates + security-profile agents + GitHub control for training_orchestrator workflows.",
+      "Authorized Ubuntu 24.04 Noble security profile (10 agents) + ONE_PRODUCT gates + GitHub MCP for Grok Build.",
     category: "development",
     source: {
       source: "url",
@@ -141,7 +141,7 @@ Remote pin after public release:
       sha,
     },
     homepage: repoUrl.replace(/\.git$/, ""),
-    keywords: ["orch", "lora", "one-product", "security-profile", "github", "mcp"],
+    keywords: ["security", "security-profile", "noble", "one-product", "github", "mcp"],
     author,
   };
 
@@ -162,7 +162,7 @@ Remote pin after public release:
     ],
     marketplaceEntry,
     installCommands: [
-      "grok plugin install orch-control --trust",
+      "grok plugin install security-control --trust",
       "export GITHUB_PERSONAL_ACCESS_TOKEN=ghp_…",
       "grok inspect",
       "grok mcp doctor github",

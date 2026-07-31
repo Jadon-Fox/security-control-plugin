@@ -5,8 +5,8 @@ import { copyText, downloadText } from "@/lib/security/export";
 import { Check, Copy, Download, Package } from "lucide-react";
 
 export function PluginPackPanel() {
-  const [repoUrl, setRepoUrl] = useState("https://github.com/Jadon-Fox/orch-control-plugin.git");
-  const [sha, setSha] = useState("2879eb11c6dcd75ec19345c4bbe958909a594ce2");
+  const [repoUrl, setRepoUrl] = useState("https://github.com/Jadon-Fox/security-control-plugin.git");
+  const [sha, setSha] = useState("190a9ec4674c9f43a3dcdb752e3bd0194fad304f");
   const [copied, setCopied] = useState<string | null>(null);
 
   const pack = useMemo(
@@ -31,7 +31,7 @@ export function PluginPackPanel() {
             xAI Plugin Marketplace packager
           </div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Ship orch-control as a Grok Build plugin
+            Ship security-control as a Grok Build security plugin
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
             Bundles skills (security-profile, one-product-lock, github-control),{" "}
@@ -142,7 +142,7 @@ export function PluginPackPanel() {
             <li>
               After merge:{" "}
               <span className="font-mono text-[var(--color-fg)]">
-                grok plugin install orch-control --trust
+                grok plugin install security-control --trust
               </span>
             </li>
           </ol>
