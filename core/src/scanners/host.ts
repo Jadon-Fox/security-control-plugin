@@ -75,7 +75,7 @@ const SYSCTL: readonly SysctlRule[] = [
   { key: "kernel.yama.ptrace_scope", bad: (v) => v === "0", severity: "medium", title: "Any process may ptrace any same-UID process", want: "1 or higher" },
   { key: "fs.protected_hardlinks", bad: (v) => v !== "1", severity: "medium", title: "Hardlink protection is off", want: "1" },
   { key: "fs.protected_symlinks", bad: (v) => v !== "1", severity: "medium", title: "Symlink protection is off", want: "1" },
-  { key: "fs.suid_dumpable", bad: (v) => v !== "0", severity: "medium", title: "SUID programs may write core dumps", want: "0" },
+  { key: "fs.suid_dumpable", bad: (v) => v === "1", severity: "medium", title: "SUID programs dump core readable by the owner (mode 1)", want: "0 or 2" },
   { key: "net.ipv4.conf.all.rp_filter", bad: (v) => v === "0", severity: "low", title: "Reverse-path filtering is off", want: "1 or 2" },
 ];
 

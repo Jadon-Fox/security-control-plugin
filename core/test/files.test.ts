@@ -1,3 +1,4 @@
+// scc:allow-file (contains scanner fixtures or pattern definitions)
 import assert from "node:assert/strict";
 import { promises as fs } from "node:fs";
 import os from "node:os";

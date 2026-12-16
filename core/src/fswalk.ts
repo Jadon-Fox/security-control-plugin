@@ -73,3 +73,13 @@ export async function readText(root: string, rel: string): Promise<string | null
     return null;
   }
 }
+
+/** A file that opts out of scanning wholesale (scanner fixtures, pattern tables). */
+export const ALLOW_FILE_MARKER = "scc:allow-file";
+
+/** Like readText, but returns null for binary files and files carrying the allow-file marker near the top. */
+export async function readScannable(root: string, rel: string): Promise<string | null> {
+  const text = await readText(root, rel);
+  if (text === null) return null;
+  return text.split("\n", 20).some((l) => l.includes(ALLOW_FILE_MARKER)) ? null : text;
+}

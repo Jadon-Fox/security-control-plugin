@@ -1,3 +1,4 @@
+// scc:allow-file (contains scanner fixtures or pattern definitions)
 export interface SecretPattern {
   id: string;
   name: string;

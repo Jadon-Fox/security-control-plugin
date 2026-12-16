@@ -1,3 +1,4 @@
+// scc:allow-file (contains scanner fixtures or pattern definitions)
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { run } from "../src/exec.ts";

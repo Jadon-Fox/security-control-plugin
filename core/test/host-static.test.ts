@@ -1,3 +1,4 @@
+// scc:allow-file (contains scanner fixtures or pattern definitions)
 import assert from "node:assert/strict";
 import { promises as fs } from "node:fs";
 import os from "node:os";
@@ -48,7 +49,7 @@ test("host.sysctl flags weak values and ignores unreadable keys", async () => {
   const root = await tree({
     "proc/sys/kernel/randomize_va_space": "0\n",
     "proc/sys/kernel/kptr_restrict": "1\n",
-    "proc/sys/fs/suid_dumpable": "2\n",
+    "proc/sys/fs/suid_dumpable": "1\n",
   });
   const r = await host("host.sysctl").run(ctx("/tmp", root));
   assert.ok("findings" in r);

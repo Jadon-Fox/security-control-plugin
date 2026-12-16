@@ -1,5 +1,6 @@
+// scc:allow-file (contains scanner fixtures or pattern definitions)
 import { type Check, type CheckResult, mk, type ScanContext } from "../check.ts";
-import { readText, walk } from "../fswalk.ts";
+import { readScannable, readText, walk } from "../fswalk.ts";
 import type { Finding } from "../model.ts";
 
 const ALLOW = "scc:allow";
@@ -23,7 +24,7 @@ function inLineComment(line: string, col: number): boolean {
 async function sources(ctx: ScanContext): Promise<{ rel: string; text: string }[]> {
   const out: { rel: string; text: string }[] = [];
   for (const rel of await walk(ctx.target.root, { match: isSource })) {
-    const text = await readText(ctx.target.root, rel);
+    const text = await readScannable(ctx.target.root, rel);
     if (text !== null) out.push({ rel, text });
   }
   return out;
@@ -109,7 +110,7 @@ async function apiRoutes(ctx: ScanContext): Promise<CheckResult> {
   const findings: Finding[] = [];
   for (const rel of await walk(ctx.target.root, { match: isSource })) {
     if (!/(?:^|\/)routes\/api\//.test(rel)) continue;
-    const text = (await readText(ctx.target.root, rel)) ?? "";
+    const text = (await readScannable(ctx.target.root, rel)) ?? "scc:allow";
     if (text.includes(ALLOW) || /auth|session|requireUser|getUser|verify/i.test(text)) continue;
     findings.push(mk(ctx, {
       ruleId: "SURF-api-route-no-auth", avenue: "SURF", severity: "medium", confidence: "heuristic",

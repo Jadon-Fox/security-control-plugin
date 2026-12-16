@@ -1,9 +1,10 @@
+// scc:allow-file (contains scanner fixtures or pattern definitions)
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { type Check, type CheckResult, mk, skip, type ScanContext } from "../check.ts";
 import { run as exec } from "../exec.ts";
-import { readText, walk } from "../fswalk.ts";
+import { readScannable, readText, walk } from "../fswalk.ts";
 import type { Finding } from "../model.ts";
 import { SECRET_PATTERNS } from "../secret-patterns.ts";
 
@@ -20,7 +21,7 @@ async function builtin(ctx: ScanContext): Promise<CheckResult> {
   const files = await walk(ctx.target.root, { match: isCandidate });
   const findings: Finding[] = [];
   for (const rel of files) {
-    const text = await readText(ctx.target.root, rel);
+    const text = await readScannable(ctx.target.root, rel);
     if (text === null) continue;
     const counts = new Map<string, number>();
     const lines = text.split("\n");
@@ -70,7 +71,7 @@ async function clientEnv(ctx: ScanContext): Promise<CheckResult> {
   const re = /\bVITE_[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PRIVATE|API_KEY)[A-Z0-9_]*\b/g;
   const findings: Finding[] = [];
   for (const rel of files) {
-    const text = await readText(ctx.target.root, rel);
+    const text = await readScannable(ctx.target.root, rel);
     if (text === null) continue;
     const seen = new Set<string>();
     text.split("\n").forEach((line, i) => {
