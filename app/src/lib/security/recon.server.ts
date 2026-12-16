@@ -210,17 +210,6 @@ export async function tailLog(maxLines = 80): Promise<string[]> {
     }
   }
 
-  if (lines.length === 0) {
-    const now = new Date().toISOString();
-    return [
-      `[${now}] security-profile: catch-the-tail online`,
-      `[${now}] target profile: Ubuntu 24.04 Noble (noble)`,
-      `[${now}] listening probe ready origin=http://127.0.0.1:8080`,
-      `[${now}] agents: SURF AUTH INJT SECR SUPP NETW DATA CLNT SERV TAIL`,
-      `[${now}] authorization boundary: app-under-build + owned Noble host only`,
-      `[${now}] script: scripts/ubuntu-noble-security-profile.sh`,
-    ];
-  }
   return lines.slice(-maxLines);
 }
 

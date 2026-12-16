@@ -4,7 +4,7 @@ import type { Finding, Severity } from "./avenues";
 import type { ProfileSnapshot } from "./api";
 import { scoreProfile } from "./scan-engine";
 
-export type AppView = "security" | "one-product" | "plugin" | "github";
+export type AppView = "security" | "install";
 
 export type HistoryEntry = {
   id: string;

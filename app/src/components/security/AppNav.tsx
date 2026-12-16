@@ -1,12 +1,10 @@
 import { cn } from "@/lib/utils";
 import type { AppView } from "@/lib/security/store";
-import { Box, Github, Package, Shield } from "lucide-react";
+import { Package, Shield } from "lucide-react";
 
 const TABS: { id: AppView; label: string; short: string; icon: typeof Shield }[] = [
   { id: "security", label: "Security profile", short: "Security", icon: Shield },
-  { id: "one-product", label: "ONE_PRODUCT lock", short: "Lock", icon: Box },
-  { id: "plugin", label: "Plugin pack", short: "Plugin", icon: Package },
-  { id: "github", label: "GitHub control", short: "GitHub", icon: Github },
+  { id: "install", label: "Install plugin", short: "Install", icon: Package },
 ];
 
 type Props = {

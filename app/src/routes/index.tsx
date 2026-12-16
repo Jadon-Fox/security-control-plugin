@@ -5,12 +5,10 @@ import { AppNav } from "@/components/security/AppNav";
 import { CommandPalette } from "@/components/security/CommandPalette";
 import { ExportBar } from "@/components/security/ExportBar";
 import { FindingsTable } from "@/components/security/FindingsTable";
-import { GithubControlPanel } from "@/components/security/GithubControlPanel";
+import { InstallPanel } from "@/components/security/InstallPanel";
 import { LogTail } from "@/components/security/LogTail";
 import { NetworkPanel } from "@/components/security/NetworkPanel";
 import { NobleHostPanel } from "@/components/security/NobleHostPanel";
-import { OneProductPanel } from "@/components/security/OneProductPanel";
-import { PluginPackPanel } from "@/components/security/PluginPackPanel";
 import { ScanHistory } from "@/components/security/ScanHistory";
 import { ScoreHero } from "@/components/security/ScoreHero";
 import { SeverityChart } from "@/components/security/SeverityChart";
@@ -96,47 +94,16 @@ function SecurityConsole() {
   }, [liveTail]);
 
   const animateAgents = useCallback(async (snapshot: ProfileSnapshot) => {
+    // Show exactly what the run produced; no staged or randomized progress.
     setAgents(
-      AVENUES.map((a) => ({
-        code: a.code,
-        status: "queued",
-        progress: 5,
-        findingCount: 0,
+      snapshot.agentResults.map((r) => ({
+        code: r.code,
+        status: "done",
+        progress: 100,
+        findingCount: r.findings.length,
+        summary: r.summary,
       })),
     );
-
-    await new Promise((r) => setTimeout(r, 120));
-
-    setAgents(
-      AVENUES.map((a) => ({
-        code: a.code,
-        status: "running",
-        progress: 15 + Math.floor(Math.random() * 20),
-        findingCount: 0,
-      })),
-    );
-
-    const order = [...AVENUES].sort(() => Math.random() - 0.5);
-    for (let i = 0; i < order.length; i++) {
-      await new Promise((r) => setTimeout(r, 90 + Math.random() * 120));
-      const code = order[i].code;
-      const result = snapshot.agentResults.find((x) => x.code === code);
-      setAgents((prev) =>
-        prev.map((s) =>
-          s.code === code
-            ? {
-                code,
-                status: "done",
-                progress: 100,
-                findingCount: result?.findings.length ?? 0,
-                summary: result?.summary,
-              }
-            : s.status === "done"
-              ? s
-              : { ...s, status: "running", progress: Math.min(90, s.progress + 12) },
-        ),
-      );
-    }
 
     const flat: Finding[] = snapshot.agentResults.flatMap((r) => r.findings);
     setFindings(flat);
@@ -183,10 +150,10 @@ function SecurityConsole() {
         <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-subtle)]">
-              Sovereign control · security · lock · plugin · GitHub
+              Security control · authorized self-recon
             </div>
             <div className="mt-1 text-sm text-[var(--color-muted)]">
-              Advanced ops surface — ten agents, ONE_PRODUCT gates, marketplace pack, review control
+              Ten avenues over the app under review and owned hosts
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -336,18 +303,6 @@ function SecurityConsole() {
                     <span className="text-[var(--color-fg)]">Exports</span> — JSON · SARIF · Markdown
                   </li>
                   <li>
-                    <span className="text-[var(--color-fg)]">ONE_PRODUCT</span> — honesty gates + P1
-                    patch clipboard
-                  </li>
-                  <li>
-                    <span className="text-[var(--color-fg)]">Plugin pack</span> — marketplace entry +
-                    MCP + skills archive
-                  </li>
-                  <li>
-                    <span className="text-[var(--color-fg)]">GitHub control</span> — second-look PR
-                    body + tip links
-                  </li>
-                  <li>
                     <span className="text-[var(--color-fg)]">⌘K palette</span> — navigate / run /
                     export without leaving keyboard
                   </li>
@@ -357,13 +312,10 @@ function SecurityConsole() {
           </>
         ) : null}
 
-        {view === "one-product" ? <OneProductPanel /> : null}
-        {view === "plugin" ? <PluginPackPanel /> : null}
-        {view === "github" ? <GithubControlPanel /> : null}
+        {view === "install" ? <InstallPanel /> : null}
 
         <footer className="border-t border-[var(--color-border)] pb-8 pt-4 font-mono text-[10px] text-[var(--color-subtle)]">
-          Authorization boundary enforced · app-under-build + owned Noble hosts · marketplace pack is
-          scaffold only · no external offensive scanning
+          Authorization boundary: app under review + owned hosts · no external scanning
         </footer>
       </div>
 

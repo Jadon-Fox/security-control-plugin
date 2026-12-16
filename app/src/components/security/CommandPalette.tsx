@@ -72,29 +72,11 @@ export function CommandPalette({
         },
       },
       {
-        id: "nav-op",
-        label: "Go to ONE_PRODUCT lock",
-        group: "Navigate",
-        run: () => {
-          onNavigate("one-product");
-          onOpenChange(false);
-        },
-      },
-      {
         id: "nav-pl",
-        label: "Go to Plugin packager",
+        label: "Go to Install plugin",
         group: "Navigate",
         run: () => {
-          onNavigate("plugin");
-          onOpenChange(false);
-        },
-      },
-      {
-        id: "nav-gh",
-        label: "Go to GitHub control",
-        group: "Navigate",
-        run: () => {
-          onNavigate("github");
+          onNavigate("install");
           onOpenChange(false);
         },
       },
