@@ -175,7 +175,7 @@ async function updates(ctx: ScanContext): Promise<CheckResult> {
       ruleId: "SUPP-unattended-upgrades-off", avenue: "SUPP", severity: "medium", confidence: "verified",
       title: "Automatic security updates are not enabled", subject: "unattended-upgrades",
       evidence: [{ tool: "apt.conf.d", observed: "APT::Periodic::Unattended-Upgrade is not \"1\"" }],
-      remediation: "Install unattended-upgrades and enable APT::Periodic::Unattended-Upgrade \"1\".", refs: ["owasp:2025:A03", "owasp:2025:A06"],
+      remediation: "Install unattended-upgrades and enable APT::Periodic::Unattended-Upgrade \"1\".", refs: ["owasp:2025:A03"],
     }));
   }
   if ((await read(ctx, "var/run/reboot-required")) !== null) {

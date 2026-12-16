@@ -14,6 +14,7 @@ import type { Check } from "../src/check.ts";
 import { AVENUE_CODES, allFindings } from "../src/model.ts";
 import type { RunEvent } from "../src/model.ts";
 import { toMarkdown } from "../src/report-md.ts";
+import { toText } from "../src/report-text.ts";
 import { runProfile } from "../src/runner.ts";
 import { toSarif } from "../src/sarif.ts";
 import { summarize } from "../src/summary.ts";
@@ -57,7 +58,7 @@ test("runner: every avenue is present, results are real, secrets never appear", 
   }
   // host checks are out-of-scope for an app target and reported as such
   const sysctl = report.avenues.SERV.checks.find((c) => c.checkId === "host.sysctl");
-  assert.ok(sysctl?.status === "skipped" && sysctl.reason === "out-of-scope");
+  assert.ok(sysctl?.status === "skipped" && sysctl.reason === "not-requested");
   assert.equal(report.host, undefined);
 });
 
@@ -164,4 +165,30 @@ test("cli: probes an explicitly owned origin end to end", async () => {
   } finally {
     await new Promise((r) => srv.close(r));
   }
+});
+
+test("coverage: checks excluded by target kind do not count against coverage, skipped ones do", async () => {
+  const root = await project();
+  const hostOnly = summarize(await runProfile(makeTarget({ root, kind: "host" })));
+  assert.ok(hostOnly.checks.notRequested > 0);
+  const both = summarize(await runProfile(makeTarget({ root, kind: "both" })));
+  assert.equal(both.checks.notRequested, 0);
+  assert.ok(both.checks.total > hostOnly.checks.total);
+  // nothing ran -> low coverage must be flagged even though the score is 100
+  const nothing = summarize(await runProfile(makeTarget({ root, kind: "app" }), { checks: [] }));
+  assert.equal(nothing.score, 100);
+  assert.equal(nothing.lowCoverage, true);
+});
+
+test("text output warns when coverage is low and stays quiet when it is not", async () => {
+  const root = await project();
+  const low = toText(await runProfile(makeTarget({ root, kind: "app" }), { checks: [] }));
+  assert.match(low, /LOW COVERAGE/);
+  const allRun: Check[] = ["a", "b", "c"].map((id) => ({ id, avenue: "SECR", scope: "app", run: async () => ({ findings: [] }) }));
+  const fine = toText(await runProfile(makeTarget({ root, kind: "app" }), { checks: allRun }));
+  assert.doesNotMatch(fine, /LOW COVERAGE/);
+  // a default scan skips origin/log/online/gitleaks checks, and says so
+  const dflt = toText(await runProfile(makeTarget({ root, kind: "app" })));
+  assert.match(dflt, /LOW COVERAGE/);
+  assert.match(dflt, /skipped deps\.osv: .*--online/);
 });

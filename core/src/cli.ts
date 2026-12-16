@@ -6,12 +6,12 @@ import { run as exec } from "./exec.ts";
 import { allFindings, AVENUE_CODES, severityRank } from "./model.ts";
 import type { Report, RunEvent, Severity } from "./model.ts";
 import { toMarkdown } from "./report-md.ts";
+import { toText } from "./report-text.ts";
 import { redact } from "./redact.ts";
 import { runProfile } from "./runner.ts";
 import { toSarif } from "./sarif.ts";
 import { readTail } from "./scanners/logs.ts";
 import { readHostFacts } from "./scanners/host.ts";
-import { summarize } from "./summary.ts";
 import { AuthorizationError, makeTarget } from "./target.ts";
 
 const USAGE = `scc: authorized self-recon
@@ -34,23 +34,6 @@ function usage(msg?: string): never {
   if (msg) console.error(`scc: ${msg}\n`);
   console.error(USAGE);
   process.exit(2);
-}
-
-function text(report: Report): string {
-  const s = summarize(report);
-  const lines = [`score ${s.score} (${s.grade}) · coverage ${Math.round(s.coverage * 100)}% · ${s.checks.ran} ran, ${s.checks.skipped} skipped, ${s.checks.error} errored`];
-  const findings = allFindings(report).sort((a, b) => severityRank(a.severity) - severityRank(b.severity));
-  for (const f of findings) {
-    const ev = f.evidence[0];
-    lines.push(`[${f.severity.padEnd(8)}] ${f.ruleId}  ${f.title}${ev?.file ? `  (${ev.file}${ev.line ? `:${ev.line}` : ""})` : ""}`);
-  }
-  for (const code of AVENUE_CODES) {
-    for (const c of report.avenues[code].checks) {
-      if (c.status === "skipped") lines.push(`  skipped ${c.checkId}: ${c.detail}`);
-      if (c.status === "error") lines.push(`  ERROR   ${c.checkId}: ${c.error}`);
-    }
-  }
-  return lines.join("\n") + "\n";
 }
 
 async function main(): Promise<number> {
@@ -113,7 +96,7 @@ async function main(): Promise<number> {
   const out = format === "json" ? JSON.stringify(report, null, 2) + "\n"
     : format === "sarif" ? JSON.stringify(toSarif(report), null, 2) + "\n"
     : format === "md" ? toMarkdown(report)
-    : text(report);
+    : toText(report);
   if (values.out) await fs.writeFile(values.out, out); else process.stdout.write(out);
 
   if (AVENUE_CODES.some((c) => report.avenues[c].checks.some((k) => k.status === "error"))) return 3;

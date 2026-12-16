@@ -21,7 +21,7 @@ const DEFAULT_PORTS = [22, 80, 443, 3000, 5173, 8080, 8443];
 async function runOne(check: Check, ctx: ScanContext): Promise<CheckOutcome> {
   const kind = ctx.target.kind;
   if (kind !== "both" && kind !== check.scope) {
-    return { status: "skipped", checkId: check.id, reason: "out-of-scope", detail: `target kind is "${kind}"; this is a ${check.scope} check` };
+    return { status: "skipped", checkId: check.id, reason: "not-requested", detail: `target kind is "${kind}"; this is ${check.scope === "app" ? "an app" : "a host"} check` };
   }
   try {
     const r = await check.run(ctx);

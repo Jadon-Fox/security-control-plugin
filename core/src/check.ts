@@ -17,7 +17,8 @@ export interface ScanContext {
   hostRoot: string;
 }
 
-export type SkipReason = "tool-missing" | "out-of-scope" | "not-applicable";
+/** "not-requested": the target kind excludes this check. Excluded from coverage. */
+export type SkipReason = "tool-missing" | "out-of-scope" | "not-applicable" | "not-requested";
 
 export type CheckResult =
   | { findings: Finding[] }

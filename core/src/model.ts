@@ -51,7 +51,7 @@ export type CheckOutcome =
   | {
       status: "skipped";
       checkId: string;
-      reason: "tool-missing" | "out-of-scope" | "not-applicable";
+      reason: "tool-missing" | "out-of-scope" | "not-applicable" | "not-requested";
       detail: string;
     }
   | { status: "error"; checkId: string; error: string };
