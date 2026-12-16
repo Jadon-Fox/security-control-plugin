@@ -1,176 +1,125 @@
 ---
 name: security-profile
 description: >
-  Hyper-advanced security profile for Grok Build apps and Ubuntu 24.04 Noble
-  hosts: breadth-and-depth assessment, network recon (nmap), tcpdump, journal
-  log tail ("catch the tail"), UFW/nftables, AppArmor, secrets, auth, injection,
-  supply chain, headers. Spawns ten parallel agents scoping different avenues,
-  then fuses findings. Triggers: security audit, security profile, pentest,
-  harden, nmap, recon, AppSec, OWASP, Ubuntu 24, Noble, 24.04, ufw, fail2ban,
-  parallel security agents, catch the tail, host hardening.
+  Authorized security profile for an app under review and the Ubuntu hosts it
+  runs on (24.04 and 26.04 LTS). Runs the shared `scc` scanner for real
+  evidence (headers, ports, secrets, dependencies, host hardening, logs, static
+  code checks), then uses ten parallel avenues for judgment, fusion and
+  remediation. Triggers: security audit, security profile, harden, nmap, recon,
+  AppSec, OWASP, Ubuntu 24.04, Ubuntu 26.04, ufw, sshd, supply chain, secrets,
+  catch the tail, host hardening.
 metadata:
-  short-description: "Ubuntu 24.04 Noble + AppSec profile · 10 parallel agents · nmap/tail/UFW"
+  short-description: "scc scanner + ten avenues · Ubuntu 24.04/26.04 · OWASP Top 10 2025"
 ---
 
-# Security Profile — Ubuntu 24.04 Noble + Grok Build
+# Security Profile
 
-Defensive / **authorized** security profile for:
+Defensive, **authorized** self-recon for:
 
-1. **Apps** built in this workspace (TanStack Start / React), and
-2. **Ubuntu 24.04 LTS (Noble Numbat)** hosts those apps run on.
+1. an **application** in a directory you own, and its loopback origin, and
+2. an **Ubuntu 24.04 or 26.04 LTS** host you own.
 
-**Not** a license to attack third-party systems.
-
-**Authorization boundary (non-negotiable)**
+**Not** a license to scan anything else.
 
 | In scope | Out of scope |
 | --- | --- |
-| App under build in `/workspace` | Random internet hosts / customer networks you do not own |
-| Local loopback / preview origin | External nmap against non-owned infrastructure |
-| Ubuntu 24.04 hosts the user authorizes | Credential stuffing, malware, exploit weaponization |
-| Hardening scripts for Noble | Bypassing legal / ToS boundaries |
+| The project directory you are working in | Hosts or networks you do not own |
+| Loopback, or hosts you list with `--owned` | External nmap, credential stuffing, exploit weaponization |
+| The machine you are on | Bypassing legal or ToS boundaries |
 
-**Read `references/` on demand:**
+The boundary is enforced in code: `scc` refuses to probe a host that is not in
+the owned list (exit code 4). Do not work around it.
 
-| File | Contents |
-| --- | --- |
-| `references/ubuntu-24-noble.md` | **Noble host pack** — apt toolkit, nmap, tcpdump, UFW, ssh, lynis, sysctl |
-| `references/parallel-agents.md` | Ten-agent spawn protocol (mandatory for full profile) |
-| `references/tooling.md` | App-level network / headers / secret grep / catch the tail |
-| `references/owasp-checklist.md` | OWASP Top 10 + ASVS depth checklist |
-| `references/remediation-patterns.md` | TanStack Start code fixes |
+## 1. Run the scanner first
 
----
-
-## 1. Platform priority: Ubuntu 24.04 Noble
-
-When the user says **Ubuntu 24**, **Noble**, **24.04**, or host hardening:
-
-1. Open **`references/ubuntu-24-noble.md` first**.
-2. Verify `. /etc/os-release` → `VERSION_CODENAME=noble` when on a real host.
-3. Install the Noble apt toolkit (or emit the install script if sandbox can't apt).
-4. Run host avenues (ss, nmap loopback/owned, UFW, journal tail, unattended-upgrades).
-5. Still spawn the **ten parallel agents** — host mapping table is in the Noble doc.
-6. Ship `scripts/ubuntu-noble-security-profile.sh` as a one-shot local profile.
-
-App-only asks (no OS mentioned): skip host package installs; still use app self-recon.
-
----
-
-## 2. When to open this skill
-
-| Trigger | Action |
-| --- | --- |
-| "security profile", "harden", "Ubuntu 24/Noble" | Full profile: 10 agents + Noble toolkit + fixes |
-| "nmap / network / catch the tail" | Noble network + journal/app log tail; app headers |
-| "audit auth / XSS / secrets" | Scope matching avenues; evidence required |
-| Shipping user/PII apps | Minimum avenues: AUTH, SECR, INJT, NETW, TAIL |
-
----
-
-## 3. Hyper-advanced profile layers
-
-```text
-┌─────────────────────────────────────────────────────────────┐
-│  L0  Threat model & assets (app + Noble host if in scope)   │
-├──────────────┬──────────────┬──────────────┬────────────────┤
-│ L1 Surface   │ L2 Identity  │ L3 Input     │ L4 Secrets     │
-│ routes/ports │ auth/SSH/PAM │ inject/XSS   │ keys/env/perms │
-├──────────────┼──────────────┼──────────────┼────────────────┤
-│ L5 Supply    │ L6 Network   │ L7 Data      │ L8 Client      │
-│ npm + apt    │ nmap/UFW/nft │ PII/disk     │ CSP/tokens     │
-├──────────────┼──────────────┼──────────────┼────────────────┤
-│ L9 Server    │ L10 Observe  │                                              │
-│ AppArmor/SUID│ journal/tail │  fuse → rank → remediate → re-verify        │
-└──────────────┴──────────────┴──────────────────────────────────────────────┘
-```
-
-**Outputs:** asset inventory · finding ledger · hardening delta · residual risk.
-
-| Sev | Definition |
-| --- | --- |
-| Critical | RCE, auth bypass, secret in client, root-equivalent misconfig |
-| High | IDOR, XSS, SQLi, SSH password root, world-writable critical paths |
-| Medium | Missing headers, open ports unexplained, UFW inactive, weak PAM |
-| Low | Info disclosure, missing fail2ban, soft hardening gaps |
-| Info | Defense-in-depth nits |
-
----
-
-## 4. Ten parallel agents (breadth & depth)
-
-Launch **ten tasks in one message** (true parallel). Templates:
-→ **`references/parallel-agents.md`**
-
-| # | Code | App depth | Noble host depth |
-| --- | --- | --- | --- |
-| 01 | `SURF` | Routes / APIs | `ss`, systemd units, exposed sockets |
-| 02 | `AUTH` | Better Auth / IDOR | SSH, sudo, PAM pwquality |
-| 03 | `INJT` | XSS / SQL / path | Cron/systemd injection, PATH writability |
-| 04 | `SECR` | VITE_ / keys in src | Key file modes, cloud-init, histories |
-| 05 | `SUPP` | npm audit | `apt list --upgradable`, PPAs |
-| 06 | `NETW` | Headers / self-nmap | nmap, UFW/nft, tcpdump lo |
-| 07 | `DATA` | PII / DB scope | Home perms, backup exposure |
-| 08 | `CLNT` | CSP / storage | Hosted UI frame/cookie flags |
-| 09 | `SERV` | SSR / SSRF | AppArmor, SUID, capabilities |
-| 10 | `TAIL` | App log leak watch | `journalctl` + auth.log + ufw.log |
-
-**Orchestrator:** inventory → spawn 10 → fuse/dedupe → patch Critical/High → retest → product-language report.
-
----
-
-## 5. Network · nmap · catch the tail (quick)
-
-**Noble full commands:** `references/ubuntu-24-noble.md`  
-**App-only:** `references/tooling.md`
+Evidence comes from `scc`, not from memory or guesses. From the plugin root
+(`${CLAUDE_PLUGIN_ROOT}` when set, else the folder containing `plugin.json`):
 
 ```bash
-ss -lntup
-# nmap — owned/loopback only
-nmap -sT -Pn -p 22,80,443,3000,5173,8080,8443 127.0.0.1
-curl -sI http://127.0.0.1:8080/ | tr -d '\r' | rg -i 'HTTP|content-security|strict-transport|x-frame|x-content|referrer|set-cookie'
-# catch the tail
-journalctl -n 100 --no-pager 2>/dev/null || true
-tail -n 100 /tmp/app-startup.log 2>/dev/null || true
+scripts/scc.sh scan --root <project> --origin http://127.0.0.1:8080 --format md
+scripts/scc.sh host --format text          # host hardening only
+scripts/scc.sh scan --root <project> --format sarif --out scc.sarif
 ```
 
-**Never** nmap external IPs / customer CIDRs without explicit ownership + authorization.
+Needs Node.js 22.18 or newer. No build step, no installs.
 
----
+Useful flags: `--online` (dependency audit; see network note), `--log FILE`
+(scan a log for secrets), `--fail-on high` (exit 1 for CI), `--expected-port N`
+(a port that is supposed to listen on all interfaces), `--owned a,b` (extra
+hosts you own).
 
-## 6. Stack hard rules (Grok Build app)
+**Network:** the scanner sends nothing off the machine unless `--online` is
+given. With it, `osv-scanner` queries osv.dev and `npm audit` queries the npm
+registry, both with your dependency names and versions. Say so before using it.
 
-| Area | Rule |
-| --- | --- |
-| Auth | Google / X / email-password only via Better Auth + Grok broker |
-| Per-user data | `authMiddleware` + `WHERE user_id = context.userId` |
-| Env | No `.env` files in workspace; no secrets under `VITE_` |
-| DB | `migrations/`; no ad-hoc FS data stores |
-| Headers | nosniff, frame deny/sameorigin, tight CORS, CSP where feasible |
-| Host scripts | Noble-safe `apt` package names; idempotent; no external scan targets |
+## 2. Read the result honestly
 
----
+- A clean avenue means its checks **ran** and found nothing. A **skipped** check
+  (tool missing, network off, no origin) found nothing because it did not look.
+  Report skipped checks and how to enable them. Never present a skip as a pass.
+- Read the **coverage** line. A high score with low coverage is not good news.
+- `confidence` matters: `verified` is observed fact, `likely` and `heuristic`
+  need a human look. Static findings are heuristics; confirm before patching.
+- Findings carry `refs` (OWASP Top 10 2025 ids, ASVS 5.0 chapters, CWEs). Use them.
+- Do not invent findings. If you think a check is missing, say so and propose it.
 
-## 7. Security Command Center product
+## 3. The ten avenues
 
-When shipping a console UI:
+Each avenue is backed by real checks. Use `references/parallel-agents.md` to
+fan out one reviewing agent per avenue; each agent starts from the `scc` rows
+for its avenue and adds reasoning the scanner cannot (design flaws, business
+logic, whether an "accepted" risk is really acceptable).
 
-- Dark restrained ops UI (`design-ui` — no purple neon slop)
-- Ten agent lanes (parallel run viz)
-- Ubuntu 24.04 Noble host panel (toolkit, UFW, nmap self, journal tail)
-- Findings table + score
-- Live **Catch the Tail**
-- Mobile ~390px; real checks where sandbox allows
+| Code | Avenue | What `scc` actually checks |
+| --- | --- | --- |
+| SURF | Attack surface | API route files with no auth handling |
+| AUTH | AuthN / AuthZ | server functions without auth middleware; sshd root/password/empty-password settings |
+| INJT | Injection / XSS | eval, `dangerouslySetInnerHTML`, `innerHTML =`, shell and SQL built by interpolation |
+| SECR | Secrets | key/token/credential patterns, env files, secrets exposed via `VITE_` |
+| SUPP | Supply chain | lockfile presence and integrity, insecure sources, install scripts, osv/npm audit (`--online`), unattended upgrades |
+| NETW | Network | security headers, CORS, cookies, version disclosure, listeners on all interfaces, nmap on owned hosts |
+| DATA | Data protection | queries on user-owned tables without a `user_id` predicate |
+| CLNT | Client | clickjacking protection, cookie flags, tokens in localStorage, wildcard postMessage |
+| SERV | Server / host | sysctl hardening, AppArmor, swallowed errors, stack traces sent to clients |
+| TAIL | Observability | secrets written to logs (`--log`, journal tail) |
 
----
+## 4. Host profile
+
+`scc host` reads `/etc/os-release` and selects the profile; it never assumes a
+release.
+
+- **Ubuntu 24.04:** `references/ubuntu-24-noble.md`
+- **Ubuntu 26.04:** `references/ubuntu-26-04.md` (sudo-rs and rust-coreutils are
+  the defaults there; the scanner records which implementation is installed)
+
+## 5. Standards
+
+- **OWASP Top 10 2025:** `references/owasp-checklist.md` (new in 2025: A03
+  Software Supply Chain Failures, A10 Mishandling of Exceptional Conditions).
+- **ASVS 5.0:** referenced by chapter (V3 frontend, V8 authorization, ...). No
+  requirement-level ids are claimed.
+
+## 6. After the scan
+
+1. Fuse and de-duplicate findings across avenues; rank by severity then confidence.
+2. Patch Critical and High that live in the repository. Patterns:
+   `references/remediation-patterns.md`.
+3. Re-run `scc` and show the delta. Findings keep a stable `fingerprint`, so
+   "fixed", "new" and "still open" are exact.
+4. Decisions to accept a risk belong to a human. The scanner never marks a
+   finding as mitigated or accepted; the console records those with a note.
+5. Report in product language: what is safe to ship, what is not, what was not
+   checked, and the residual risk.
+
+## 7. Console
+
+The `app/` directory is a viewer and triage console for `scc` reports. It runs
+no scanners itself and every server function requires sign-in.
 
 ## 8. Finish checklist
 
-- [ ] OS target documented (Noble vs app-only)
-- [ ] Authorization boundary held
-- [ ] Ten agents parallel (or documented subset)
-- [ ] Findings with evidence + remediation
-- [ ] Critical/High fixed when in-repo
-- [ ] Noble script or apt kit delivered when host in scope
-- [ ] Nmap/tail only against owned/local targets
-- [ ] User summary in product terms + residual risk
+- [ ] Authorization boundary held; owned hosts listed explicitly if not loopback
+- [ ] `scc` run; skipped checks and coverage reported, not hidden
+- [ ] Critical/High fixed or explicitly accepted by a human
+- [ ] Re-scan shows the delta
+- [ ] Residual risk and unchecked areas stated plainly

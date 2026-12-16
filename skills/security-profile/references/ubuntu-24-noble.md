@@ -1,5 +1,9 @@
 # Ubuntu 24.04 LTS (Noble Numbat) — Host Security Profile
 
+> `scc host` runs the live checks below that can be automated (sysctl, AppArmor,
+> sshd, updates). This page is the human runbook for the rest. For 26.04 see
+> `ubuntu-26-04.md`.
+
 Target OS for this security profile when the user says **Ubuntu 24**, **Noble**,
 or **24.04**. Use these package names, paths, and hardening defaults. Do **not**
 assume older Ubuntu package names (e.g. `netcat` vs `netcat-openbsd`).
@@ -302,31 +306,19 @@ the skill profile** so agents implement on Noble later. Label residual risk:
 
 ---
 
-## 7. One-shot profile script (agent deliverable)
+## 7. One-shot profile
 
-Write `scripts/ubuntu-noble-security-profile.sh` when shipping host tooling:
+The plugin ships `scripts/ubuntu-noble-security-profile.sh`, a thin wrapper over
+the shared scanner (`scripts/scc.sh host`). Use it instead of writing a new
+script: it reads `/etc/os-release`, runs the live checks, and reports skipped
+checks instead of hiding them.
 
 ```bash
-#!/usr/bin/env bash
-# Ubuntu 24.04 Noble — authorized local security profile (read-mostly)
-set -euo pipefail
-. /etc/os-release || true
-echo "== OS: ${PRETTY_NAME:-unknown} =="
-echo "== Listeners =="
-ss -lntup || true
-echo "== Nmap localhost (common ports) =="
-if command -v nmap >/dev/null; then
-  nmap -sT -Pn -p 22,80,443,3000,5173,8080,8443 127.0.0.1 || true
-fi
-echo "== UFW =="
-ufw status verbose 2>/dev/null || true
-echo "== Failed auth (tail) =="
-journalctl -u ssh --since "24 hours ago" -p err --no-pager 2>/dev/null | tail -n 30 || true
-echo "== Upgradable =="
-apt list --upgradable 2>/dev/null | head || true
-echo "== Catch the tail sample =="
-journalctl -n 40 --no-pager 2>/dev/null || true
-echo "== Done =="
+scripts/ubuntu-noble-security-profile.sh --format md
 ```
 
-Make executable; never point nmap at non-owned targets.
+Manual commands for what the scanner does not cover (needs root, so it does not
+run them): `ufw status verbose`, `fail2ban-client status`, `auditctl -s`,
+`aa-status`, `lynis audit system --quick`.
+
+Never point nmap at non-owned targets.

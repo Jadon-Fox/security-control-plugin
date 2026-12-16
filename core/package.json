@@ -1,0 +1,19 @@
+{
+  "name": "@scc/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "security-control scanner core: one scanner, typed reports, no framework imports",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "ajv": "^8.20.0",
+    "typescript": "^5.9.0"
+  }
+}

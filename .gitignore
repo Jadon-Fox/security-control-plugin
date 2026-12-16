@@ -1,0 +1,6 @@
+
+# Build output
+.vercel/
+dist/
+.output/
+node_modules/
