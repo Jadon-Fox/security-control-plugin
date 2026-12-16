@@ -8,7 +8,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Sovereign Control · Security · ONE_PRODUCT · Plugin",
+        title: "Security Control Console",
       },
       {
         name: "description",
