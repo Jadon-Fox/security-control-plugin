@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { Severity } from "@/lib/security/avenues";
+import type { Severity } from "@scc/model.ts";
 
 const sevClass: Record<Severity, string> = {
   critical: "bg-[var(--color-critical)]/15 text-[var(--color-critical)] border-[var(--color-critical)]/30",
@@ -25,7 +25,8 @@ export function SeverityBadge({ severity }: { severity: Severity }) {
 export function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
     open: "text-[var(--color-high)] border-[var(--color-high)]/30 bg-[var(--color-high)]/10",
-    mitigated: "text-[var(--color-ok)] border-[var(--color-ok)]/30 bg-[var(--color-ok)]/10",
+    false_positive: "text-[var(--color-ok)] border-[var(--color-ok)]/30 bg-[var(--color-ok)]/10",
+    skipped: "text-[var(--color-medium)] border-[var(--color-medium)]/30 bg-[var(--color-medium)]/10",
     accepted: "text-[var(--color-muted)] border-[var(--color-border-strong)] bg-[var(--color-elevated)]",
     running: "text-[var(--color-scan)] border-[var(--color-scan)]/30 bg-[var(--color-scan)]/10",
     done: "text-[var(--color-ok)] border-[var(--color-ok)]/30 bg-[var(--color-ok)]/10",

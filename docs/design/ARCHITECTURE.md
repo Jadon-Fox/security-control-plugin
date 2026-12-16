@@ -178,3 +178,25 @@ build all stages.
    ids and the 26.04 specifics remain unverified on a real host.
 7. **`fs.suid_dumpable`:** the first rule flagged value 2, which is the safe
    mode. Only 1 is flagged. Found by running the scanner on a real host.
+8. **Three server functions, not two:** `startScan`, `getReport`, `setTriage`.
+   A read-only `getReport` cannot record a triage decision, so the write needs
+   its own function. All three sit behind `authMiddleware`.
+9. **Guard is an allow-list, not a loopback check:** the design said
+   "loopback / allow-list". A loopback test would have to trust the `Host`
+   header, which a remote caller controls. Instead scanning and triage need
+   `SCC_ROOTS` set and the caller's user id in `SCC_ALLOWED_USERS`. A deployment
+   with neither set cannot scan, and still shows stored reports.
+10. **Triage states are `open | accepted | false_positive`:** the design listed
+    `fixed`. A human claiming "fixed" is exactly the unverifiable statement the
+    scanner exists to replace, so "fixed" is derived: a fingerprint present in
+    the previous scan and absent now (shown as "gone" in the history delta).
+11. **`Report.target` is `ReportTarget`:** `origin` is a string, not a `URL`.
+    The stored report is read back by the console, and `URL` does not survive
+    JSON. Found by a round-trip test.
+12. **Core is imported by the app through the `@scc/*` path alias** for types
+    and the pure modules (model, summary, SARIF, Markdown). `sarif.ts` no longer
+    uses `node:url` so it also runs in the browser. Scanning stays in the CLI.
+13. **Console flagged its own code:** running `scc` on this tree found four
+    `UPDATE ... where id = $1` statements in `jobs.server.ts` without a
+    `user_id` predicate. Fixed; the rescan confirmed it ("4 gone").
+

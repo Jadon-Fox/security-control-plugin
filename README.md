@@ -64,6 +64,29 @@ Secrets found in files or logs are redacted inside the scanner, so they never
 appear in reports, SARIF or console output. The scanner does not use TruffleHog
 because its credential verification sends found credentials to third parties.
 
+## Console (`app/`)
+
+A viewer and triage tool for `scc` reports. It runs no scanner code itself: a
+scan starts the `scc` CLI as a child process (argv only, no shell) and the
+console reads its report and its real per-avenue progress events. All server
+functions require sign-in.
+
+Scanning is **off unless the server opts in**:
+
+| Variable | Meaning |
+| --- | --- |
+| `SCC_ROOTS` | comma-separated absolute project directories that may be scanned; the browser can only pick one of these |
+| `SCC_ALLOWED_USERS` | user ids allowed to scan and triage (the console shows your id when you are not listed) |
+| `SCC_ORIGIN`, `SCC_OWNED` | origin to probe and any extra owned hosts |
+| `SCC_LOGS` | log files to scan for secrets |
+| `SCC_ALLOW_ONLINE=1` | lets a scan use osv.dev and the npm registry |
+| `SCC_CLI` | path to `core/src/cli.ts` (default `../core/src/cli.ts`) |
+
+Triage (accepted, false positive, with a required note) is stored per user in
+Postgres, keyed by the finding fingerprint, and exported to SARIF as
+suppressions. "Fixed" is never claimed by a person: a finding that disappears
+from the next scan is shown as gone.
+
 ## Layout
 
 ```

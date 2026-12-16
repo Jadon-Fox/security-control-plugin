@@ -66,6 +66,10 @@ export interface Target {
   owned: readonly string[];
 }
 
+export function reportTarget(t: Target): ReportTarget {
+  return { kind: t.kind, root: t.root, origin: t.origin?.origin, owned: t.owned };
+}
+
 export interface HostFacts {
   prettyName: string;
   versionId: string;
@@ -83,9 +87,18 @@ export interface AvenueRun {
   checks: CheckOutcome[];
 }
 
+/** The target as recorded in a report: plain JSON, so it survives storage and the network. */
+export interface ReportTarget {
+  kind: Target["kind"];
+  root: string;
+  /** Origin that was probed, as a string (URL.origin). */
+  origin?: string;
+  owned: readonly string[];
+}
+
 export interface Report {
   schema: "scc.report/v2";
-  target: Target;
+  target: ReportTarget;
   host?: HostFacts;
   avenues: Record<AvenueCode, AvenueRun>;
   startedAt: string;

@@ -1,4 +1,3 @@
-import { pathToFileURL } from "node:url";
 import { allFindings, AVENUE_CODES } from "./model.ts";
 import type { Finding, Report, Severity } from "./model.ts";
 
@@ -10,6 +9,12 @@ export interface SarifOptions {
   toolVersion?: string;
   /** Triage decisions keyed by fingerprint, emitted as SARIF suppressions. */
   suppression?: (f: Finding) => { justification: string } | null;
+}
+
+/** file:// URI for a directory, without node:url so this module also runs in the browser. */
+function fileUri(dir: string): string {
+  const withSlash = dir.endsWith("/") ? dir : dir + "/";
+  return "file://" + encodeURI(withSlash.startsWith("/") ? withSlash : "/" + withSlash);
 }
 
 export function toSarif(report: Report, opts: SarifOptions = {}) {
@@ -79,7 +84,7 @@ export function toSarif(report: Report, opts: SarifOptions = {}) {
             rules,
           },
         },
-        originalUriBaseIds: { "%SRCROOT%": { uri: pathToFileURL(report.target.root + "/").href } },
+        originalUriBaseIds: { "%SRCROOT%": { uri: fileUri(report.target.root) } },
         invocations: [{ executionSuccessful: !failed, startTimeUtc: report.startedAt, toolExecutionNotifications: notifications }],
         results,
       },

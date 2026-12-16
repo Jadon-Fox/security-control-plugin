@@ -1,7 +1,7 @@
 import type { Check, ScanContext } from "./check.ts";
 import { ALL_CHECKS } from "./checks.ts";
 import { readHostFacts } from "./scanners/host.ts";
-import { AVENUE_CODES } from "./model.ts";
+import { AVENUE_CODES, reportTarget } from "./model.ts";
 import type { AvenueCode, AvenueRun, CheckOutcome, Report, RunEvent, Target } from "./model.ts";
 import { redact } from "./redact.ts";
 
@@ -69,7 +69,7 @@ export async function runProfile(target: Target, opts: RunOptions = {}): Promise
 
   const report: Report = {
     schema: "scc.report/v2",
-    target,
+    target: reportTarget(target),
     avenues: Object.fromEntries(entries) as Record<AvenueCode, AvenueRun>,
     startedAt,
     durationMs: Math.round(performance.now() - t0),

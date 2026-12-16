@@ -6,7 +6,7 @@ export function toMarkdown(report: Report): string {
   const s = summarize(report);
   const out: string[] = [];
   out.push("# Security profile report", "");
-  out.push(`- Target: \`${report.target.root}\`${report.target.origin ? ` · ${report.target.origin.origin}` : ""}`);
+  out.push(`- Target: \`${report.target.root}\`${report.target.origin ? ` · ${report.target.origin}` : ""}`);
   if (report.host) out.push(`- Host: ${report.host.prettyName} · kernel ${report.host.kernel} · profile ${report.host.profile}`);
   out.push(`- Score: **${s.score}** (${s.grade}) · coverage ${Math.round(s.coverage * 100)}% (${s.checks.ran}/${s.checks.total} checks ran, ${s.checks.skipped} skipped, ${s.checks.error} errored)`);
   if (s.lowCoverage) out.push("", "> **Low coverage.** The score reflects only the checks that ran. Do not read it as a clean bill of health.");

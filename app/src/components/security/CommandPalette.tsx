@@ -15,22 +15,20 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onNavigate: (v: AppView) => void;
-  onRunProfile: () => void;
+  onRunScan: () => void;
   onExportJson: () => void;
   onExportSarif: () => void;
   onExportMd: () => void;
-  onToggleTail: () => void;
 };
 
 export function CommandPalette({
   open,
   onOpenChange,
   onNavigate,
-  onRunProfile,
+  onRunScan,
   onExportJson,
   onExportSarif,
   onExportMd,
-  onToggleTail,
 }: Props) {
   const [q, setQ] = useState("");
 
@@ -58,7 +56,7 @@ export function CommandPalette({
         hint: "⌘R path",
         group: "Actions",
         run: () => {
-          onRunProfile();
+          onRunScan();
           onOpenChange(false);
         },
       },
@@ -77,15 +75,6 @@ export function CommandPalette({
         group: "Navigate",
         run: () => {
           onNavigate("install");
-          onOpenChange(false);
-        },
-      },
-      {
-        id: "tail",
-        label: "Toggle live log tail",
-        group: "Actions",
-        run: () => {
-          onToggleTail();
           onOpenChange(false);
         },
       },
@@ -123,9 +112,8 @@ export function CommandPalette({
       onExportSarif,
       onNavigate,
       onOpenChange,
-      onRunProfile,
-      onToggleTail,
-    ],
+      onRunScan,
+        ],
   );
 
   if (!open) return null;

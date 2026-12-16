@@ -192,3 +192,19 @@ test("text output warns when coverage is low and stays quiet when it is not", as
   assert.match(dflt, /LOW COVERAGE/);
   assert.match(dflt, /skipped deps\.osv: .*--online/);
 });
+
+test("report survives a JSON round trip and still renders (the console stores and re-reads it)", async () => {
+  const srv = http.createServer((_q, res) => { res.writeHead(200); res.end("ok"); });
+  await new Promise<void>((r) => srv.listen(0, "127.0.0.1", () => r()));
+  const port = (srv.address() as AddressInfo).port;
+  try {
+    const live = await runProfile(makeTarget({ root: await project(), kind: "app", origin: `http://127.0.0.1:${port}` }));
+    const stored = JSON.parse(JSON.stringify(live));
+    assert.equal(typeof stored.target.origin, "string");
+    assert.match(toMarkdown(stored), new RegExp(`http://127\\.0\\.0\\.1:${port}`));
+    assert.deepEqual(toSarif(stored), toSarif(live));
+    assert.deepEqual(summarize(stored), summarize(live));
+  } finally {
+    await new Promise((r) => srv.close(r));
+  }
+});
