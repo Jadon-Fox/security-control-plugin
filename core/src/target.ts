@@ -26,7 +26,7 @@ export function assertOwned(target: Pick<Target, "owned">, host: string): void {
 }
 
 export interface TargetInput {
-  kind?: "app" | "host";
+  kind?: "app" | "host" | "both";
   root: string;
   origin?: string;
   owned?: readonly string[];
@@ -35,7 +35,7 @@ export interface TargetInput {
 export function makeTarget(input: TargetInput): Target {
   const owned = input.owned ?? DEFAULT_OWNED;
   const target: Target = {
-    kind: input.kind ?? "app",
+    kind: input.kind ?? "both",
     root: path.resolve(input.root),
     owned,
   };

@@ -57,7 +57,7 @@ export type CheckOutcome =
   | { status: "error"; checkId: string; error: string };
 
 export interface Target {
-  kind: "app" | "host";
+  kind: "app" | "host" | "both";
   /** Absolute directory to scan for app checks. */
   root: string;
   /** Origin whose headers/ports are probed. Must be an owned host. */
@@ -75,6 +75,8 @@ export interface HostFacts {
   /** Selected host profile id, or "unknown". */
   profile: string;
   tools: Record<string, boolean>;
+  /** What actually provides core commands, e.g. { sudo: "sudo-rs", coreutils: "gnu" }. */
+  implementations: Record<string, string>;
 }
 
 export interface AvenueRun {
