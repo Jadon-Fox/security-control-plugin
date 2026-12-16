@@ -1,6 +1,6 @@
 {
   "name": "security-control",
-  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents) for Grok Build. Security audit only; no bundled MCP.",
+  "description": "Authorized security profile for Ubuntu 24.04/26.04 hosts and apps: one scanner (scc) for real evidence, SARIF 2.1.0 export, OWASP Top 10 2025 mapping. No bundled MCP.",
   "category": "security",
   "source": {
     "source": "url",
@@ -11,8 +11,9 @@
   "keywords": [
     "security",
     "security-profile",
-    "noble",
-    "ufw",
+    "ubuntu",
+    "sarif",
+    "owasp",
     "nmap"
   ],
   "author": "Jadon Fox"

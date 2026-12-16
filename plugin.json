@@ -1,7 +1,7 @@
 {
   "name": "security-control",
-  "version": "0.2.2",
-  "description": "Authorized Ubuntu 24.04 Noble security profile (10 parallel agents) for Grok Build. Self-recon only. No bundled MCP servers; use host/grok.com MCPs separately.",
+  "version": "0.3.0",
+  "description": "Authorized security profile for Ubuntu 24.04 and 26.04 LTS hosts and the apps on them. One scanner (scc) produces real, redacted evidence; ten avenues add review. No bundled MCP servers.",
   "author": {
     "name": "Jadon Fox",
     "url": "https://github.com/Jadon-Fox"
@@ -11,9 +11,11 @@
   "keywords": [
     "security",
     "security-profile",
-    "noble",
-    "ufw",
+    "ubuntu",
+    "sarif",
+    "owasp",
     "nmap",
-    "apparmor"
+    "apparmor",
+    "supply-chain"
   ]
 }

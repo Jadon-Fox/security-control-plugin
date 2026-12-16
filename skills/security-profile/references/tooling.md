@@ -1,5 +1,10 @@
 # Security Tooling — Network, Nmap-style, Catch the Tail
 
+> The `scc` scanner (`scripts/scc.sh`) already runs the header probe, `ss`,
+> nmap on owned hosts, secret and dependency checks, and a log secret scan, and
+> returns structured, redacted results. Use the commands below to reproduce or
+> dig into a single result by hand, not as a replacement for it.
+
 Authorized tools for assessing the **app under build** and, when in scope, an
 **Ubuntu 24.04 Noble** host. Prefer built-ins already in the sandbox. Install
 new packages only when necessary and keep them out of the production client
@@ -56,7 +61,7 @@ curl -sI --max-time 5 http://127.0.0.1:8080/ | tr -d '\r'
 
 ```bash
 # App (Grok Build)
-tail -F /tmp/app-startup.log
+tail -F <app log file>
 
 # Ubuntu 24.04 Noble
 sudo journalctl -f -n 20
@@ -68,7 +73,7 @@ Redaction grep:
 ```bash
 rg -n -i \
   'password\s*[:=]|api[_-]?key|secret[_-]?key|begin (rsa |ec |openssh )?private|bearer [a-z0-9._-]{20,}|postgres(ql)?://' \
-  /tmp/app-startup.log src public 2>/dev/null || true
+  <app log file> src public 2>/dev/null || true
 ```
 
 ## Forbidden

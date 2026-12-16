@@ -4,21 +4,28 @@ This is the **breadth-and-depth swarm**. The orchestrator (main Grok Build agent
 launches **exactly ten** scoped subagents in **one turn** (true parallel), waits
 for all, then fuses findings.
 
-When the target includes **Ubuntu 24.04 Noble**, attach:
+When the target includes an Ubuntu host, attach the profile `scc host` selected
+(from `/etc/os-release`):
 
 ```text
-HOST_OS=ubuntu-24.04-noble
-HOST_REF=references/ubuntu-24-noble.md
+HOST_PROFILE=ubuntu-24.04     # or ubuntu-26.04
+HOST_REF=references/ubuntu-24-noble.md   # or references/ubuntu-26-04.md
 ```
 
-and expand each avenue with the Noble host depth column from `SKILL.md`.
+and expand each avenue with the host depth column from `SKILL.md`.
+
+**Run `scc` first.** Give each agent the scanner rows for its avenue (rule id,
+evidence, fingerprint, confidence) and the list of checks that were skipped.
+Agents add reasoning the scanner cannot; they do not replace its evidence.
 
 ## Prerequisites
 
 1. **Target brief** (≤40 lines): app purpose, routes, auth mode, data stores,
-   deps, open ports; plus OS codename if host-scoped.
-2. Scoping agents default **read-only / explore**. Orchestrator patches after fusion.
-3. Shared output contract (every agent returns JSON-shaped markdown).
+   deps, open ports; plus the OS profile if host-scoped.
+2. **Scanner output** for the avenue: `scc scan ... --format json`, filtered to
+   the avenue.
+3. Scoping agents default **read-only / explore**. Orchestrator patches after fusion.
+4. Shared output contract (every agent returns JSON-shaped markdown).
 
 ## Output contract (every agent)
 
@@ -62,8 +69,8 @@ Then wait on all ten task ids. If concurrency < 10, batch 5+5; never skip
 
 ```text
 You are a defensive AppSec agent inside Grok Build. Scope: ONLY the application
-under /workspace (and its loopback preview) plus an Ubuntu 24.04 Noble host if
-HOST_OS=ubuntu-24.04-noble and the user authorized host checks.
+under the project directory (and its loopback preview) plus an Ubuntu host if
+HOST_PROFILE is set and the user authorized host checks.
 Do not scan external networks. Do not invent findings. Evidence required.
 Read-only unless the orchestrator explicitly asked you to patch.
 

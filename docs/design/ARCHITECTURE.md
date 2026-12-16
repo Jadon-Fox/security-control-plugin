@@ -155,4 +155,26 @@ function redact(s: string): string;  // secrets never leave core unmasked (CLI, 
 
 ## Accepted deviations
 
-(none yet)
+Recorded by the implementer; accepted by the repository owner's instruction to
+build all stages.
+
+1. **Stage 5, `marketplace.entry.json`:** the design said to drop the SHA pin.
+   Wrong: the xAI plugin marketplace requires remote plugins to pin a full
+   commit SHA, so the entry keeps its pin and is updated after each release
+   commit.
+2. **Skip reasons:** added `not-requested` (target kind excludes the check).
+   It is excluded from coverage; `out-of-scope`, `tool-missing` and
+   `not-applicable` count against it. Reason: a host-only run reported 24%
+   coverage and an "A", which was misleading.
+3. **Summary:** added `coverage` and `lowCoverage` so a high score on little
+   evidence is flagged in text, Markdown and the console.
+4. **Check scope:** every check declares `app` or `host`; `Target.kind` gained
+   `both` (default). Needed so a host-only or app-only run says what it
+   skipped and why.
+5. **`scc:allow` / `scc:allow-file`:** line-level and file-level markers. Needed
+   for scanner fixtures and pattern tables, which otherwise flag themselves.
+6. **OWASP and ASVS refs:** verified against owasp.org (Top 10:2025 ids and
+   names) and the ASVS v5.0.0 chapter list before use. Requirement-level ASVS
+   ids and the 26.04 specifics remain unverified on a real host.
+7. **`fs.suid_dumpable`:** the first rule flagged value 2, which is the safe
+   mode. Only 1 is flagged. Found by running the scanner on a real host.
